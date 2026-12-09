@@ -15,7 +15,7 @@ public class Main {
             }
         }
 
-       
+      
         ejecutarMenuPrincipal();
     }
 
@@ -52,6 +52,63 @@ public class Main {
                     System.out.println("Opción incorrecta. Intente nuevamente.");
             }
         } while (seleccion != 5);
+    }
+    public static void asignarEspacio() {
+        System.out.print("Tipo de vehículo (A = Auto, M = Moto): ");
+        String tipoIngresado = entrada.nextLine().toUpperCase();
+
+        boolean esValido = false;
+        for (String t : tiposPermitidos) {
+            if (t.equals(tipoIngresado)) {
+                esValido = true;
+                break;
+            }
+        }
+
+        if (!esValido) {
+            System.out.println("Tipo no permitido. Solo se aceptan A o M.");
+            return;
+        }
+
+        boolean espacioAsignado = false;
+        for (int i = 0; i < 5 && !espacioAsignado; i++) {
+            for (int j = 0; j < 5 && !espacioAsignado; j++) {
+                if (matrizEspacios[i][j].equals("L")) {
+                    matrizEspacios[i][j] = tipoIngresado;
+                    espacioAsignado = true;
+
+                    if (tipoIngresado.equals("A")) {
+                        contadoresVehiculos[0]++;
+                    } else {
+                        contadoresVehiculos[1]++;
+                    }
+
+                    System.out.println("Vehículo ubicado correctamente en [" + i + "][" + j + "]");
+                }
+            }
+        }
+
+        if (!espacioAsignado) {
+            System.out.println("No quedan espacios libres.");
+        }
+    }
+    public static void consultarMapa() {
+        System.out.println("\nMAPA DEL ESTACIONAMIENTO");
+        System.out.println("L = Libre | A = Automóvil | M = Motocicleta\n");
+
+        System.out.print("    ");
+        for (int j = 0; j < 5; j++) {
+            System.out.print(" C" + j + " ");
+        }
+        System.out.println();
+
+        for (int i = 0; i < 5; i++) {
+            System.out.print("F" + i + "  ");
+            for (int j = 0; j < 5; j++) {
+                System.out.print(" " + matrizEspacios[i][j] + "  ");
+            }
+            System.out.println();
+        }
     }
 
   
