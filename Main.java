@@ -8,7 +8,7 @@ public class Main {
     static Scanner entrada = new Scanner(System.in);
 
     public static void main(String[] args) {
-        // Inicializar todos los espacios como libres ("L")
+        
         for (int fila = 0; fila < 5; fila++) {
             for (int col = 0; col < 5; col++) {
                 matrizEspacios[fila][col] = "L";
@@ -93,8 +93,8 @@ public class Main {
         }
     }
     public static void consultarMapa() {
-        System.out.println("\nMAPA DEL ESTACIONAMIENTO");
-        System.out.println("L = Libre | A = Automóvil | M = Motocicleta\n");
+        System.out.println("MAPA DEL ESTACIONAMIENTO");
+        System.out.println("L = Libre | A = Automóvil | M = Motocicleta");
 
         System.out.print("    ");
         for (int j = 0; j < 5; j++) {
@@ -137,6 +137,23 @@ public class Main {
 
             System.out.println("Espacio [" + fila + "][" + col + "] liberado con éxito.");
         }
+    }
+
+    public static void mostrarResumen() {
+        int disponibles = 0;
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 5; j++) {
+                if (matrizEspacios[i][j].equals("L")) {
+                    disponibles++;
+                }
+            }
+        }
+
+        System.out.println("RESUMEN ESTADÍSTICO");
+        System.out.println("Espacios libres: " + disponibles);
+        System.out.println("Automóviles: " + contadoresVehiculos[0]);
+        System.out.println("Motocicletas: " + contadoresVehiculos[1]);
+        System.out.println("Total vehículos: " + (contadoresVehiculos[0] + contadoresVehiculos[1]));
     }
 
 
