@@ -110,6 +110,35 @@ public class Main {
             System.out.println();
         }
     }
+    public static void liberarPosicion() {
+        consultarMapa();
+        System.out.print("Fila del espacio a liberar (0-4): ");
+        int fila = entrada.nextInt();
+        System.out.print("Columna del espacio a liberar (0-4): ");
+        int col = entrada.nextInt();
+        entrada.nextLine();
+
+        if (fila < 0 || fila > 4 || col < 0 || col > 4) {
+            System.out.println("Coordenadas fuera de rango.");
+            return;
+        }
+
+        if (matrizEspacios[fila][col].equals("L")) {
+            System.out.println("Ese espacio ya está disponible.");
+        } else {
+            String tipoActual = matrizEspacios[fila][col];
+            matrizEspacios[fila][col] = "L";
+
+            if (tipoActual.equals("A")) {
+                contadoresVehiculos[0]--;
+            } else if (tipoActual.equals("M")) {
+                contadoresVehiculos[1]--;
+            }
+
+            System.out.println("Espacio [" + fila + "][" + col + "] liberado con éxito.");
+        }
+    }
+
 
   
 }
